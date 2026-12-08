@@ -199,6 +199,26 @@ function enqueueCommand(command, res) {
 app.get("/health", (_req, res) => {
   res.json({ ok: true, service: "svakom-ble-relay" });
 });
+app.post("/bridge/heartbeat", requireBridgeAuth, (req, res) => {
+  const connected = req.body?.bleConnected;
+  if (typeof connected !== "boolean") {
+    return res.status(400).json({ error: "bleConnected 必须是布尔值" });
+  }
+
+  bridgeStatus.lastSeenAt = Date.now();
+  bridgeStatus.bleConnected = connected;
+
+  res.json({ ok: true, received: true });
+});
+
+app.get("/bridge/status", requireBridgeAuth, (_req, res) => {
+  res.json({
+    online: bridgeStatus.lastSeenAt > 0 &&
+      Date.now() - bridgeStatus.lastSeenAt < 15000,
+    bleConnected: bridgeStatus.bleConnected,
+    lastSeenAt: bridgeStatus.lastSeenAt || null
+  });
+});
 
 app.get("/toy-next", requireBridgeAuth, (_req, res) => {
   cleanExpiredQueue();
