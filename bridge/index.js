@@ -38,6 +38,10 @@ const queue = [];
 const commandRate = new Map();
 const loginRate = new Map();
 const sessions = new Map();
+const bridgeStatus = {
+  lastSeenAt: 0,
+  bleConnected: false
+};
 
 function safeEqual(supplied, expected) {
   const a = Buffer.from(String(supplied || ""));
