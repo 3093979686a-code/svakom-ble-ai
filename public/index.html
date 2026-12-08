@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#111827">
+  <title>SVAKOM 控制面板</title>
+  <link rel="stylesheet" href="/panel/styles.css">
+  <script src="/panel/app.js" defer></script>
+</head>
+<body>
+  <main class="shell">
+    <header class="top">
+      <div class="eyebrow">PRIVATE DEVICE PANEL</div>
+      <h1>SVAKOM 控制面板</h1>
+      <p class="sub">手机网页 · 独立登录 · 服务端保管命令密钥</p>
+    </header>
+    <section id="login-card" class="card">
+      <h2>登录</h2>
+      <p class="muted">输入你在 Railway 中设置的面板密码。</p>
+      <form id="login-form">
+        <label for="password">面板密码</label>
+        <input id="password" name="password" type="password" autocomplete="current-password" minlength="16" required>
+        <button class="primary" type="submit">登录面板</button>
+      </form>
+      <p id="login-message" class="message" role="status"></p>
+    </section>
+    <section id="panel-card" class="card" hidden>
+      <div class="row spread"><h2>设备控制</h2><button id="logout-button" class="quiet" type="button">退出</button></div>
+      <div id="lock-banner" class="notice" role="status">控制功能当前处于锁定状态。此页面不会向设备发送控制指令。</div>
+      <label for="mode">控制模式</label>
+      <select id="mode"><option value="speed">连续档位</option><option value="pattern">模式档位</option></select>
+      <div id="speed-controls" class="control-group">
+        <div class="row spread"><label for="speed">强度</label><output id="speed-value">30%</output></div>
+        <input id="speed" type="range" min="0.1" max="1" step="0.05" value="0.3">
+      </div>
+      <div id="pattern-controls" class="control-group" hidden>
+        <label for="pattern">模式编号（1–8）</label>
+        <select id="pattern"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option></select>
+        <div class="row spread"><label for="level">模式强度</label><output id="level-value">50%</output></div>
+        <input id="level" type="range" min="0" max="1" step="0.05" value="0.5">
+      </div>
+      <label for="duration">单次持续时间</label>
+      <select id="duration"><option value="1">1 秒</option><option value="3">3 秒</option><option value="5" selected>5 秒</option><option value="10">10 秒</option><option value="15">15 秒（上限）</option></select>
+      <button id="send-button" class="primary" type="button" disabled>发送指令</button>
+      <button id="stop-button" class="stop" type="button" disabled>停止</button>
+      <p id="panel-message" class="message" role="status"></p>
+      <p class="footnote">面板提交的是云端队列指令。电脑端 BLE 程序仍须单独启用控制；停止帧尚未完成实机验证，不能视为经过验证的紧急停止功能。</p>
+    </section>
+    <footer>仅供私人使用 · 不要分享面板密码</footer>
+  </main>
+</body>
+</html>
